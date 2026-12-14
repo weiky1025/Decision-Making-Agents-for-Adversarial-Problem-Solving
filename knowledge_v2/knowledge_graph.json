@@ -1,0 +1,396 @@
+{
+  "nodes": [
+    {
+      "id": "R-SEED-001",
+      "type": "rule",
+      "label": "P 稀疏时先覆盖高价值目标，再优化边际增益",
+      "confidence": 0.62
+    },
+    {
+      "id": "R-SEED-001:action",
+      "type": "action",
+      "label": "coverage_first"
+    },
+    {
+      "id": "R-SEED-001:condition",
+      "type": "condition",
+      "label": "{\"p_zero_ratio\":\">0.45\"}"
+    },
+    {
+      "id": "R-SEED-002",
+      "type": "rule",
+      "label": "高价值目标占比高且可打性偏低时，先保证其至少一件武器",
+      "confidence": 0.66
+    },
+    {
+      "id": "R-SEED-002:action",
+      "type": "action",
+      "label": "coverage_first"
+    },
+    {
+      "id": "R-SEED-002:condition",
+      "type": "condition",
+      "label": "{\"high_low_p_ratio\":\"<0.90\",\"high_value_ratio\":\">0.30\"}"
+    },
+    {
+      "id": "R-SEED-003",
+      "type": "rule",
+      "label": "武器/目标比偏低时提高高价值目标排序权重",
+      "confidence": 0.62
+    },
+    {
+      "id": "R-SEED-003:action",
+      "type": "action",
+      "label": "high_value_boost"
+    },
+    {
+      "id": "R-SEED-003:condition",
+      "type": "condition",
+      "label": "{\"n_over_m\":\"<2.00\"}"
+    },
+    {
+      "id": "R-SEED-004",
+      "type": "rule",
+      "label": "目标价值差异大时优先高价值目标",
+      "confidence": 0.64
+    },
+    {
+      "id": "R-SEED-004:action",
+      "type": "action",
+      "label": "high_value_boost"
+    },
+    {
+      "id": "R-SEED-004:condition",
+      "type": "condition",
+      "label": "{\"v_cv\":\">0.80\"}"
+    },
+    {
+      "id": "R-SEED-005",
+      "type": "rule",
+      "label": "整体概率偏低时增加搜索预算",
+      "confidence": 0.55
+    },
+    {
+      "id": "R-SEED-005:action",
+      "type": "action",
+      "label": "solver_budget"
+    },
+    {
+      "id": "R-SEED-005:condition",
+      "type": "condition",
+      "label": "{\"p_mean\":\"<0.18\"}"
+    },
+    {
+      "id": "R-SEED-006",
+      "type": "rule",
+      "label": "概率整体下降时降低低效武器行的排序权重",
+      "confidence": 0.58
+    },
+    {
+      "id": "R-SEED-006:action",
+      "type": "action",
+      "label": "row_downweight"
+    },
+    {
+      "id": "R-SEED-006:condition",
+      "type": "condition",
+      "label": "{\"delta_p_mean\":\"<-0.05\"}"
+    },
+    {
+      "id": "R-SEED-007",
+      "type": "rule",
+      "label": "目标价值差异极大时提高高价值目标权重",
+      "confidence": 0.6
+    },
+    {
+      "id": "R-SEED-007:action",
+      "type": "action",
+      "label": "high_value_boost"
+    },
+    {
+      "id": "R-SEED-007:condition",
+      "type": "condition",
+      "label": "{\"v_cv\":\">0.65\"}"
+    },
+    {
+      "id": "R-SEED-008",
+      "type": "rule",
+      "label": "高价值目标占比高时允许集中多件武器",
+      "confidence": 0.6
+    },
+    {
+      "id": "R-SEED-008:action",
+      "type": "action",
+      "label": "concentration_bonus"
+    },
+    {
+      "id": "R-SEED-008:condition",
+      "type": "condition",
+      "label": "{\"high_value_ratio\":\">0.40\"}"
+    },
+    {
+      "id": "R-SEED-009",
+      "type": "rule",
+      "label": "高价值目标明显更难打时提高其排序权重",
+      "confidence": 0.62
+    },
+    {
+      "id": "R-SEED-009:action",
+      "type": "action",
+      "label": "high_value_boost"
+    },
+    {
+      "id": "R-SEED-009:condition",
+      "type": "condition",
+      "label": "{\"high_low_p_ratio\":\"<0.70\"}"
+    },
+    {
+      "id": "R-SEED-010",
+      "type": "rule",
+      "label": "武器行可打性普遍偏低时增加搜索预算",
+      "confidence": 0.54
+    },
+    {
+      "id": "R-SEED-010:action",
+      "type": "action",
+      "label": "solver_budget"
+    },
+    {
+      "id": "R-SEED-010:condition",
+      "type": "condition",
+      "label": "{\"row_max_mean\":\"<0.45\"}"
+    },
+    {
+      "id": "R-SEED-011",
+      "type": "rule",
+      "label": "存在高概率目标时同分优先高概率",
+      "confidence": 0.52
+    },
+    {
+      "id": "R-SEED-011:action",
+      "type": "action",
+      "label": "tie_break_high_p"
+    },
+    {
+      "id": "R-SEED-011:condition",
+      "type": "condition",
+      "label": "{\"p90\":\">0.70\"}"
+    },
+    {
+      "id": "R-SEED-012",
+      "type": "rule",
+      "label": "武器/目标比明显下降时先覆盖高价值目标",
+      "confidence": 0.6
+    },
+    {
+      "id": "R-SEED-012:action",
+      "type": "action",
+      "label": "coverage_first"
+    },
+    {
+      "id": "R-SEED-012:condition",
+      "type": "condition",
+      "label": "{\"delta_n_over_m\":\"<-0.15\"}"
+    },
+    {
+      "id": "R-SEED-013",
+      "type": "rule",
+      "label": "高价值目标占比和价值差异同时较高时优先高价值",
+      "confidence": 0.63
+    },
+    {
+      "id": "R-SEED-013:action",
+      "type": "action",
+      "label": "high_value_boost"
+    },
+    {
+      "id": "R-SEED-013:condition",
+      "type": "condition",
+      "label": "{\"high_value_ratio\":\">0.35\",\"v_cv\":\">0.70\"}"
+    },
+    {
+      "id": "R-SEED-014",
+      "type": "rule",
+      "label": "稀疏且武器相对不足时先覆盖最重要目标",
+      "confidence": 0.65
+    },
+    {
+      "id": "R-SEED-014:action",
+      "type": "action",
+      "label": "coverage_first"
+    },
+    {
+      "id": "R-SEED-014:condition",
+      "type": "condition",
+      "label": "{\"n_over_m\":\"<2.20\",\"p_zero_ratio\":\">0.50\"}"
+    },
+    {
+      "id": "R-SEED-015",
+      "type": "rule",
+      "label": "整体概率较高时同分优先高概率，减少无谓集中",
+      "confidence": 0.5
+    },
+    {
+      "id": "R-SEED-015:action",
+      "type": "action",
+      "label": "tie_break_high_p"
+    },
+    {
+      "id": "R-SEED-015:condition",
+      "type": "condition",
+      "label": "{\"p_mean\":\">0.30\"}"
+    }
+  ],
+  "edges": [
+    {
+      "source": "R-SEED-001",
+      "target": "R-SEED-001:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-001:condition",
+      "target": "R-SEED-001",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-002",
+      "target": "R-SEED-002:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-002:condition",
+      "target": "R-SEED-002",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-003",
+      "target": "R-SEED-003:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-003:condition",
+      "target": "R-SEED-003",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-004",
+      "target": "R-SEED-004:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-004:condition",
+      "target": "R-SEED-004",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-005",
+      "target": "R-SEED-005:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-005:condition",
+      "target": "R-SEED-005",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-006",
+      "target": "R-SEED-006:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-006:condition",
+      "target": "R-SEED-006",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-007",
+      "target": "R-SEED-007:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-007:condition",
+      "target": "R-SEED-007",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-008",
+      "target": "R-SEED-008:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-008:condition",
+      "target": "R-SEED-008",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-009",
+      "target": "R-SEED-009:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-009:condition",
+      "target": "R-SEED-009",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-010",
+      "target": "R-SEED-010:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-010:condition",
+      "target": "R-SEED-010",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-011",
+      "target": "R-SEED-011:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-011:condition",
+      "target": "R-SEED-011",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-012",
+      "target": "R-SEED-012:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-012:condition",
+      "target": "R-SEED-012",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-013",
+      "target": "R-SEED-013:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-013:condition",
+      "target": "R-SEED-013",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-014",
+      "target": "R-SEED-014:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-014:condition",
+      "target": "R-SEED-014",
+      "relation": "triggers"
+    },
+    {
+      "source": "R-SEED-015",
+      "target": "R-SEED-015:action",
+      "relation": "uses_action"
+    },
+    {
+      "source": "R-SEED-015:condition",
+      "target": "R-SEED-015",
+      "relation": "triggers"
+    }
+  ]
+}

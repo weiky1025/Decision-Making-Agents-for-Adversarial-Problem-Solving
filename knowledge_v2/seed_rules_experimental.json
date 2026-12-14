@@ -1,0 +1,61 @@
+[
+  {
+    "rule_id": "R-SEED-016",
+    "condition": {"p_mean": "<0.18"},
+    "action": {"type": "solver_budget", "params": {"iterations": 300, "population": 40}},
+    "scope": {"algorithms": ["ga"]},
+    "expected_effect": "低可打性场景下提高 GA 迭代数与种群规模；仅实验包",
+    "confidence": 0.5,
+    "evidence": [],
+    "provenance": "experimental_seed_v2_6",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-017",
+    "condition": {"p_mean": "<0.18"},
+    "action": {"type": "solver_budget", "params": {"iterations": 240, "population": 32}},
+    "scope": {"algorithms": ["pso"]},
+    "expected_effect": "低可打性场景下提高 PSO 迭代数与粒子数；仅实验包",
+    "confidence": 0.5,
+    "evidence": [],
+    "provenance": "experimental_seed_v2_6",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-018",
+    "condition": {"p_mean": "<0.18"},
+    "action": {"type": "solver_budget", "params": {"iterations": 160, "ants": 12}},
+    "scope": {"algorithms": ["aco"]},
+    "expected_effect": "低可打性场景下提高 ACO 迭代数与蚂蚁数；仅实验包",
+    "confidence": 0.5,
+    "evidence": [],
+    "provenance": "experimental_seed_v2_6",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-019",
+    "condition": {"n_over_m": "<1.50"},
+    "action": {"type": "solver_budget", "params": {"time_budget": 0.80, "local_passes": 4, "lite_kicks": 8}},
+    "expected_effect": "武器/目标比很低时压缩 lite 扰动轮次并延长单轮搜索；仅实验包",
+    "confidence": 0.5,
+    "evidence": [],
+    "provenance": "experimental_seed_v2_6",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-020",
+    "condition": {"p_mean": ">0.35"},
+    "action": {"type": "solver_budget", "params": {"time_budget": 0.40, "local_passes": 1}},
+    "scope": {"algorithms": ["ls"], "scales": ["small"]},
+    "expected_effect": "高可打性小规模场景下降低局部搜索预算；仅实验包",
+    "confidence": 0.5,
+    "evidence": [],
+    "provenance": "experimental_seed_v2_6",
+    "version": 1,
+    "status": "active"
+  }
+]

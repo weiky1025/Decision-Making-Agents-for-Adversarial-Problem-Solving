@@ -1,0 +1,29 @@
+[
+  {
+    "rule_id": "R-CONS-001",
+    "condition": {
+      "n_over_m": ">=1.0"
+    },
+    "action": {
+      "type": "solver_budget",
+      "params": {
+        "restarts": 20,
+        "local_passes": 4,
+        "time_budget": 1.0
+      }
+    },
+    "expected_effect": "small-scale ls stronger budget; consolidated from P2 train probes (24/27 small train cases positive)",
+    "confidence": 0.6,
+    "provenance": "consolidation_v1",
+    "scope": {
+      "algorithms": [
+        "ls"
+      ],
+      "scales": [
+        "small"
+      ]
+    },
+    "version": 1,
+    "status": "active"
+  }
+]

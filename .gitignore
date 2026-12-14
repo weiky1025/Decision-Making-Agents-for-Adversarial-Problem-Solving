@@ -1,0 +1,41 @@
+# ---- 敏感信息（绝不入库）----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# ---- 官方评测数据（赛题保密，绝不公开）----
+data/database/
+data/benchmarks/
+data/baseline/
+data/official/
+data/sample/*.json
+
+# ---- 知识库二进制（由 build_knowledge_db.py 从 seed_rules.json 生成）----
+knowledge_v2/knowledge.db
+knowledge_v2/kb_clean.db
+knowledge_v2/_sanity.db
+knowledge_v2/_st.db
+*.db-wal
+*.db-shm
+*-journal
+
+# ---- 运行产物 / 缓存 ----
+out/
+output/
+*.log
+responses.jsonl
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+_run/
+
+# ---- 环境 ----
+.venv/
+venv/
+node_modules/
+.DS_Store
+Thumbs.db

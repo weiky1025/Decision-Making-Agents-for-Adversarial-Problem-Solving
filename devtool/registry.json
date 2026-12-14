@@ -1,0 +1,215 @@
+{
+  "op1": {
+    "name": "op1",
+    "description": "",
+    "admitted": "2026-11-24",
+    "gate": {
+      "description": "",
+      "admitted": "2026-11-24",
+      "gate": {
+        "file": "devtool/candidates/cand_7953c3c5.py",
+        "passed": true,
+        "checks": [
+          "ok: import",
+          "ok: 10 用例格式合规且不劣于基线"
+        ],
+        "error": null,
+        "cases": [
+          {
+            "case": "scene1_0_50_20.json",
+            "before": 871.19,
+            "after": 935.3
+          },
+          {
+            "case": "scene1_1_40_30.json",
+            "before": 1066.72,
+            "after": 1125.78
+          },
+          {
+            "case": "scene1_2_50_20.json",
+            "before": 867.95,
+            "after": 928.3
+          },
+          {
+            "case": "scene1_3_50_20.json",
+            "before": 1059.37,
+            "after": 1119.81
+          },
+          {
+            "case": "scene1_4_50_20.json",
+            "before": 584.38,
+            "after": 655.29
+          },
+          {
+            "case": "scene2_0_500_200.json",
+            "before": 8950.04,
+            "after": 9546.46
+          },
+          {
+            "case": "scene2_1_400_300.json",
+            "before": 10982.94,
+            "after": 11633.53
+          },
+          {
+            "case": "scene2_2_500_200.json",
+            "before": 8973.0,
+            "after": 9552.54
+          },
+          {
+            "case": "scene2_3_500_200.json",
+            "before": 10646.92,
+            "after": 11157.88
+          },
+          {
+            "case": "scene2_4_500_200.json",
+            "before": 5914.25,
+            "after": 6656.41
+          }
+        ],
+        "t_max": 0.09249615669250488
+      }
+    }
+  },
+  "op2": {
+    "name": "op2",
+    "description": "Calculate change in objective if weapon i moves from old_j t",
+    "admitted": "2026-11-24",
+    "gate": {
+      "description": "Calculate change in objective if weapon i moves from old_j t",
+      "admitted": "2026-11-24",
+      "gate": {
+        "file": "devtool/candidates/cand_7d51a1fd.py",
+        "passed": true,
+        "checks": [
+          "ok: import",
+          "ok: 10 用例格式合规且不劣于基线"
+        ],
+        "error": null,
+        "cases": [
+          {
+            "case": "scene1_0_50_20.json",
+            "before": 871.19,
+            "after": 934.96
+          },
+          {
+            "case": "scene1_1_40_30.json",
+            "before": 1066.72,
+            "after": 1125.78
+          },
+          {
+            "case": "scene1_2_50_20.json",
+            "before": 867.95,
+            "after": 928.3
+          },
+          {
+            "case": "scene1_3_50_20.json",
+            "before": 1059.37,
+            "after": 1119.81
+          },
+          {
+            "case": "scene1_4_50_20.json",
+            "before": 584.38,
+            "after": 652.83
+          },
+          {
+            "case": "scene2_0_500_200.json",
+            "before": 8950.04,
+            "after": 9546.4
+          },
+          {
+            "case": "scene2_1_400_300.json",
+            "before": 10982.94,
+            "after": 11630.14
+          },
+          {
+            "case": "scene2_2_500_200.json",
+            "before": 8973.0,
+            "after": 9552.11
+          },
+          {
+            "case": "scene2_3_500_200.json",
+            "before": 10646.92,
+            "after": 11156.6
+          },
+          {
+            "case": "scene2_4_500_200.json",
+            "before": 5914.25,
+            "after": 6643.65
+          }
+        ],
+        "t_max": 0.09790420532226562
+      }
+    }
+  },
+  "op3": {
+    "name": "op3",
+    "description": "",
+    "admitted": "2026-11-24",
+    "gate": {
+      "description": "",
+      "admitted": "2026-11-24",
+      "gate": {
+        "file": "devtool/candidates/cand_ca914a24.py",
+        "passed": true,
+        "checks": [
+          "ok: import",
+          "ok: 10 用例格式合规且不劣于基线"
+        ],
+        "error": null,
+        "cases": [
+          {
+            "case": "scene1_0_50_20.json",
+            "before": 871.19,
+            "after": 935.3
+          },
+          {
+            "case": "scene1_1_40_30.json",
+            "before": 1066.72,
+            "after": 1125.78
+          },
+          {
+            "case": "scene1_2_50_20.json",
+            "before": 867.95,
+            "after": 928.3
+          },
+          {
+            "case": "scene1_3_50_20.json",
+            "before": 1059.37,
+            "after": 1119.81
+          },
+          {
+            "case": "scene1_4_50_20.json",
+            "before": 584.38,
+            "after": 655.29
+          },
+          {
+            "case": "scene2_0_500_200.json",
+            "before": 8950.04,
+            "after": 9546.46
+          },
+          {
+            "case": "scene2_1_400_300.json",
+            "before": 10982.94,
+            "after": 11633.53
+          },
+          {
+            "case": "scene2_2_500_200.json",
+            "before": 8973.0,
+            "after": 9552.54
+          },
+          {
+            "case": "scene2_3_500_200.json",
+            "before": 10646.92,
+            "after": 11157.88
+          },
+          {
+            "case": "scene2_4_500_200.json",
+            "before": 5914.25,
+            "after": 6656.41
+          }
+        ],
+        "t_max": 0.1015329360961914
+      }
+    }
+  }
+}

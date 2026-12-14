@@ -1,0 +1,169 @@
+[
+  {
+    "rule_id": "R-SEED-001",
+    "condition": {"p_zero_ratio": ">0.45"},
+    "action": {"type": "coverage_first", "params": {"high_value_quantile": 0.75}},
+    "expected_effect": "P 稀疏时先覆盖高价值目标，再优化边际增益",
+    "confidence": 0.62,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-002",
+    "condition": {"high_value_ratio": ">0.30", "high_low_p_ratio": "<0.90"},
+    "action": {"type": "coverage_first", "params": {"high_value_quantile": 0.75}},
+    "expected_effect": "高价值目标占比高且可打性偏低时，先保证其至少一件武器",
+    "confidence": 0.66,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-003",
+    "condition": {"n_over_m": "<2.00"},
+    "action": {"type": "high_value_boost", "params": {"factor": 1.15}},
+    "expected_effect": "武器/目标比偏低时提高高价值目标排序权重",
+    "confidence": 0.62,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-004",
+    "condition": {"v_cv": ">0.80"},
+    "action": {"type": "high_value_boost", "params": {"factor": 1.20}},
+    "expected_effect": "目标价值差异大时优先高价值目标",
+    "confidence": 0.64,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-005",
+    "condition": {"p_mean": "<0.18"},
+    "action": {"type": "solver_budget", "params": {"restarts": 15, "local_passes": 5}},
+    "scope": {"algorithms": ["ls"]},
+    "expected_effect": "整体概率偏低时增加搜索预算",
+    "confidence": 0.55,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-006",
+    "condition": {"delta_p_mean": "<-0.05"},
+    "action": {"type": "row_downweight", "params": {"factor": 0.90}},
+    "expected_effect": "概率整体下降时降低低效武器行的排序权重",
+    "confidence": 0.58,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-007",
+    "condition": {"v_cv": ">0.65"},
+    "action": {"type": "high_value_boost", "params": {"factor": 1.20}},
+    "expected_effect": "目标价值差异极大时提高高价值目标权重",
+    "confidence": 0.60,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-008",
+    "condition": {"high_value_ratio": ">0.40"},
+    "action": {"type": "concentration_bonus", "params": {"bonus": 0.08}},
+    "expected_effect": "高价值目标占比高时允许集中多件武器",
+    "confidence": 0.60,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-009",
+    "condition": {"high_low_p_ratio": "<0.70"},
+    "action": {"type": "high_value_boost", "params": {"factor": 1.20}},
+    "expected_effect": "高价值目标明显更难打时提高其排序权重",
+    "confidence": 0.62,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-010",
+    "condition": {"row_max_mean": "<0.45"},
+    "action": {"type": "solver_budget", "params": {"restarts": 15, "local_passes": 5}},
+    "scope": {"algorithms": ["ls"]},
+    "expected_effect": "武器行可打性普遍偏低时增加搜索预算",
+    "confidence": 0.54,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-011",
+    "condition": {"p90": ">0.70"},
+    "action": {"type": "tie_break_high_p", "params": {}},
+    "expected_effect": "存在高概率目标时同分优先高概率",
+    "confidence": 0.52,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-012",
+    "condition": {"delta_n_over_m": "<-0.15"},
+    "action": {"type": "coverage_first", "params": {"high_value_quantile": 0.75}},
+    "expected_effect": "武器/目标比明显下降时先覆盖高价值目标",
+    "confidence": 0.60,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-013",
+    "condition": {"high_value_ratio": ">0.35", "v_cv": ">0.70"},
+    "action": {"type": "high_value_boost", "params": {"factor": 1.20}},
+    "expected_effect": "高价值目标占比和价值差异同时较高时优先高价值",
+    "confidence": 0.63,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-014",
+    "condition": {"p_zero_ratio": ">0.50", "n_over_m": "<2.20"},
+    "action": {"type": "coverage_first", "params": {"high_value_quantile": 0.80}},
+    "expected_effect": "稀疏且武器相对不足时先覆盖最重要目标",
+    "confidence": 0.65,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  },
+  {
+    "rule_id": "R-SEED-015",
+    "condition": {"p_mean": ">0.30"},
+    "action": {"type": "tie_break_high_p", "params": {}},
+    "expected_effect": "整体概率较高时同分优先高概率，减少无谓集中",
+    "confidence": 0.50,
+    "evidence": [],
+    "provenance": "seed",
+    "version": 1,
+    "status": "active"
+  }
+]
